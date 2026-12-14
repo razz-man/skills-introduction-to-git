@@ -3,55 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stack Overflown - A Dev-Themed Puzzle Game</title>
+    <title>System Design Interview Practice</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="game-container">
-      <div class="main-panel">
-        <div>
-          <h1>🧱 Stack Overflown</h1>
-          <div class="subtitle">Match the error patterns before you overflow!</div>
-        </div>
-        <canvas id="gameCanvas" width="300" height="600"></canvas>
-      </div>
+    <main class="game-container">
+      <header class="page-header">
+        <p class="eyebrow">ENGINEERING INTERVIEW PRACTICE</p>
+        <h1>Design the answer.</h1>
+        <p class="subtitle">Take on high-level system design questions inspired by Meta and Google interviews.</p>
+      </header>
 
-      <div class="side-panel">
-        <div class="info-section">
-          <h3>Score</h3>
-          <div class="score" id="score">0</div>
-          <div class="status" id="status">Playing...</div>
+      <section class="interview-card" aria-labelledby="question">
+        <div class="interview-meta">
+          <span class="company" id="company">Meta</span>
+          <span class="progress-label" id="progress">Question 1 of 6</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1">
+          <div class="progress-bar" id="progressBar"></div>
         </div>
 
-        <div class="info-section">
-          <h3>Target Pattern</h3>
-          <div class="pattern-preview">
-            <canvas id="patternCanvas" width="100" height="100"></canvas>
-            <div class="pattern-name" id="patternName">Loading...</div>
+        <div class="interviewer">
+          <span class="avatar" aria-hidden="true">I</span>
+          <div>
+            <p class="speaker">Interviewer</p>
+            <h2 id="question" tabindex="-1">Loading your first question…</h2>
           </div>
         </div>
 
-        <div class="info-section">
-          <h3>Controls</h3>
-          <div class="controls">
-            <strong>←/→</strong> Move<br />
-            <strong>↑</strong> Rotate<br />
-            <strong>↓</strong> Soft Drop<br />
-            <strong>Space</strong> Hard Drop<br />
-            <strong>P</strong> Pause
-          </div>
+        <p class="prompt-hint">Choose the strongest first step or design decision.</p>
+        <div class="answers" id="answers" aria-label="Answer choices"></div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+        <div class="card-footer">
+          <span class="score-label">Strong decisions <strong id="score">0</strong></span>
+          <button class="next-button" id="nextButton" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <div class="game-over" id="gameOver">
-      <h2>STACK OVERFLOW!</h2>
-      <p>Your stack reached the ceiling</p>
-      <p>Final Score: <span id="finalScore">0</span></p>
-      <button onclick="location.reload()">Restart</button>
-    </div>
+      <section class="results-card" id="results" aria-labelledby="resultsTitle" hidden>
+        <p class="eyebrow">INTERVIEW COMPLETE</p>
+        <h2 id="resultsTitle">Nice work, candidate.</h2>
+        <p class="result-score">You made <strong id="finalScore">0</strong> strong decisions out of 6.</p>
+        <p class="result-message" id="resultMessage"></p>
+        <button class="next-button" id="restartButton" type="button">Practice again <span aria-hidden="true">↻</span></button>
+      </section>
 
-    <script src="patterns.js"></script>
+      <p class="disclaimer">Practice scenarios only; these are not official Meta or Google interview questions.</p>
+    </main>
     <script src="index.js"></script>
   </body>
 </html>
